@@ -5,14 +5,32 @@ const statusText = document.querySelector("#download-status");
 const progress = document.querySelector("#download-progress");
 const versionText = document.querySelector("#release-version");
 const manifestUrl = new URL("releases/windows.json", document.baseURI);
+const signingKeyUrl = new URL("signing-key.json", manifestUrl);
+const signatureAlgorithm = "RSASSA-PKCS1-v1_5";
+
+async function getJson(url) {
+  const response = await fetch(url, { cache: "no-store", redirect: "error" });
+  if (!response.ok) throw new Error("Dados de atualização indisponíveis");
+  return response.json();
+}
+
+function decodeBase64(value) {
+  return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+}
 
 async function getRelease() {
-  const response = await fetch(manifestUrl, { cache: "no-store" });
-  if (!response.ok) throw new Error("Manifesto indisponível");
-  const release = await response.json();
-  if (!/^\d+\.\d+\.\d+$/.test(release.version) ||
+  const [envelope, publicKey] = await Promise.all([getJson(manifestUrl), getJson(signingKeyUrl)]);
+  const verifier = await crypto.subtle.importKey(
+    "jwk", publicKey, { name: signatureAlgorithm, hash: "SHA-256" }, false, ["verify"]
+  );
+  const payload = decodeBase64(envelope.signed);
+  if (!await crypto.subtle.verify(signatureAlgorithm, verifier, decodeBase64(envelope.signature), payload)) {
+    throw new Error("Assinatura da versão inválida");
+  }
+  const release = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(payload));
+  if (release.channel !== "k4-squad-windows-v1" || !/^\d+\.\d+\.\d+$/.test(release.version) ||
       !/^[a-f0-9]{64}$/.test(release.sha256) ||
-      !Number.isSafeInteger(release.bytes) || release.bytes <= 0 ||
+      !Number.isSafeInteger(release.bytes) || release.bytes <= 0 || release.bytes > 2147483648 ||
       !Array.isArray(release.parts) || !release.parts.length ||
       !release.parts.every((part, index) => part === release.version + "/windows." + String(index + 1).padStart(3, "0"))) {
     throw new Error("Manifesto inválido");
@@ -22,7 +40,7 @@ async function getRelease() {
 
 getRelease().then(release => {
   versionText.textContent = "Versão " + release.version + " · Jogo: " + Math.round(release.bytes / 1e6) + " MB";
-  portable.hidden = !globalThis.crypto?.subtle;
+  portable.hidden = false;
 }).catch(() => {
   versionText.textContent = "";
 });

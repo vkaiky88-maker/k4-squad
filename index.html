@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131113">
   <meta name="description" content="K4 Squad é um jogo de arena em primeira pessoa com gancho, parry e poderes. Conheça as arenas e baixe para Windows.">
@@ -64,14 +66,14 @@
       <img src="media/skull.png" alt="" width="190" height="190" loading="lazy">
       <div><p class="eyebrow"><span></span> WINDOWS 64 BITS</p><h2 id="download-title">Baixe K4 Squad.</h2><p>Extraia o ZIP e abra K4SquadLauncher.exe para instalar. Sempre que você abrir o jogo pelo launcher, ele busca novas versões e instala a atualização antes de jogar.</p>
         <div class="actions"><a class="button primary" href="launch/K4Squad-Launcher.zip" download>Baixar launcher</a><button type="button" class="button secondary" id="portable" hidden>Baixar ZIP do jogo</button></div>
-        <p class="platform" id="release-version">Versão 0.62.0</p>
+        <p class="platform" id="release-version"></p>
         <p class="download-status" id="download-status" role="status"></p>
         <progress id="download-progress" max="100" value="0" aria-label="Progresso do download" hidden></progress>
       </div>
     </div>
   </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="./"><img src="media/skull.png" alt="" width="28" height="28">K4 SQUAD</a><a href="#conteudo">Voltar ao topo</a></footer>
+<footer class="wrap footer"><a class="brand" href="./"><img src="media/skull.png" alt="" width="28" height="28">K4 SQUAD</a><small>© 2026 K4 Squad · Direitos reservados sobre o conteúdo original.</small><a href="#conteudo">Voltar ao topo</a></footer>
 <dialog id="screenshot" aria-labelledby="screenshot-name"><button type="button" class="close" aria-label="Fechar captura">×</button><img alt=""><p id="screenshot-name"></p></dialog>
 </body>
 </html>

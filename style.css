@@ -63,7 +63,8 @@ h1 em{font-style:normal;color:var(--red)}
 .download-inner .platform,.download-inner .download-status{font-size:.86rem}
 .download-status:not(:empty){margin-top:9px!important}
 progress{width:min(350px,100%);margin-top:8px;accent-color:var(--red)}
-.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-top:1px solid var(--line)}
+.footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-block:18px;border-top:1px solid var(--line)}
+.footer small{font-size:.85rem;color:var(--muted)}
 .footer>a:last-child{font-size:.9rem;color:var(--muted)}
 dialog{width:min(100% - 28px,1000px);max-height:95vh;padding:0;background:var(--bg);border:1px solid var(--line);color:var(--fg)}
 dialog::backdrop{background:#100b12df}
