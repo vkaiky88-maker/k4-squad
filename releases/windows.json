@@ -1,0 +1,10 @@
+{
+  "version": "0.62.0",
+  "bytes": 40231035,
+  "sha256": "744b1e42bdbc6f25170cce290f05f06ae304774a15099055864effffcbdbaec9",
+  "parts": [
+    "0.62.0/windows.001",
+    "0.62.0/windows.002",
+    "0.62.0/windows.003"
+  ]
+}
