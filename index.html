@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131113">
+  <meta name="description" content="K4 Squad é um jogo de arena em primeira pessoa com gancho, parry e poderes. Conheça as arenas e baixe para Windows.">
+  <meta name="application-name" content="K4 Squad">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="K4 Squad">
+  <meta property="og:title" content="K4 Squad — FPS de arena para Windows">
+  <meta property="og:description" content="Conheça as arenas, use o gancho para ganhar altura e baixe K4 Squad para Windows.">
+  <meta property="og:url" content="https://vkaiky88-maker.github.io/k4-squad/">
+  <meta property="og:image" content="https://vkaiky88-maker.github.io/k4-squad/media/tokyo.jpg">
+  <meta property="og:image:alt" content="Arena de Tóquio no K4 Squad">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>K4 Squad — FPS de arena para Windows</title>
+  <link rel="icon" href="media/skull.png" type="image/png">
+  <link rel="preload" href="media/tokyo.jpg" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="K4 Squad, início"><img src="media/skull.png" alt="" width="36" height="36"><span>K4 SQUAD</span></a>
+  <nav aria-label="Principal"><a href="#jogo">O jogo</a><a href="#arenas">Arenas</a><a class="nav-download" href="#download">Download</a></nav>
+</header>
+<main id="conteudo">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-image" src="media/tokyo.jpg" alt="" fetchpriority="high">
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span></span> FPS INDEPENDENTE DE ARENA</p>
+      <h1 id="hero-title">K4 <em>SQUAD</em></h1>
+      <p class="hero-copy">Use o gancho para ganhar altura, apare tiros no ar e encurte a distância para finalizar com a katana.</p>
+      <div class="actions">
+        <a class="button primary" href="#download">Baixar para Windows</a>
+        <a class="button secondary" href="#arenas">Ver arenas</a>
+      </div>
+      <p class="platform">Windows 64 bits <span aria-hidden="true">/</span> Teclado, mouse ou controle</p>
+    </div>
+    <div class="hero-caption"><span aria-hidden="true"></span> TÓQUIO · CAPTURA DO JOGO</div>
+  </section>
+  <section class="wrap game-section" id="jogo" aria-labelledby="game-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> O JOGO</p><h2 id="game-title">Velocidade é vantagem.</h2></div><p>Encadeie gancho, dash e bunny hop. Quando o rival fechar a distância, um parry preciso pode virar o duelo.</p></div>
+    <div class="modes" aria-label="Modos de jogo">
+      <div><strong>Casual e ranqueado</strong><p>Encare bots com dificuldade ajustável no casual e adversários mais fortes a cada patente no ranqueado.</p></div>
+      <div><strong>Duelo entre amigos</strong><p>Divida a tela no mesmo PC ou jogue pela internet com um servidor de duelo.</p></div>
+      <div><strong>Treino</strong><p>Pratique movimentação, parry e combinações de armas e poderes.</p></div>
+    </div>
+  </section>
+  <section class="arena-section" id="arenas" aria-labelledby="arena-title">
+    <div class="wrap"><div class="section-head"><div><p class="eyebrow"><span></span> 18 ARENAS</p><h2 id="arena-title">Escolha onde cair.</h2></div><p>Das lanternas de um templo japonês aos destroços de uma cidade engolida por um buraco negro.</p></div>
+      <div class="gallery">
+        <a href="media/templo.jpg"><img src="media/templo.jpg" width="960" height="540" loading="lazy" alt="Telhados e árvores de sakura no Templo Japonês"><span>Templo Japonês <b aria-hidden="true">+</b></span></a>
+        <a href="media/lua.jpg"><img src="media/lua.jpg" width="960" height="540" loading="lazy" alt="Crateras e formações rochosas da arena lunar"><span>Lua <b aria-hidden="true">+</b></span></a>
+        <a href="media/fim.jpg"><img src="media/fim.jpg" width="960" height="540" loading="lazy" alt="Cidade em ruínas no mapa Fim do Mundo"><span>Fim do Mundo <b aria-hidden="true">+</b></span></a>
+      </div>
+    </div>
+  </section>
+  <section class="download-section" id="download" aria-labelledby="download-title">
+    <div class="wrap download-inner">
+      <img src="media/skull.png" alt="" width="190" height="190" loading="lazy">
+      <div><p class="eyebrow"><span></span> WINDOWS 64 BITS</p><h2 id="download-title">Baixe K4 Squad.</h2><p>Extraia o ZIP e abra K4SquadLauncher.exe para instalar. Sempre que você abrir o jogo pelo launcher, ele busca novas versões e instala a atualização antes de jogar.</p>
+        <div class="actions"><a class="button primary" href="launch/K4Squad-Launcher.zip" download>Baixar launcher</a><button type="button" class="button secondary" id="portable" hidden>Baixar ZIP do jogo</button></div>
+        <p class="platform" id="release-version">Versão 0.62.0</p>
+        <p class="download-status" id="download-status" role="status"></p>
+        <progress id="download-progress" max="100" value="0" aria-label="Progresso do download" hidden></progress>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><a class="brand" href="./"><img src="media/skull.png" alt="" width="28" height="28">K4 SQUAD</a><a href="#conteudo">Voltar ao topo</a></footer>
+<dialog id="screenshot" aria-labelledby="screenshot-name"><button type="button" class="close" aria-label="Fechar captura">×</button><img alt=""><p id="screenshot-name"></p></dialog>
+</body>
+</html>
