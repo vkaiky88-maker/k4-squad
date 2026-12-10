@@ -1,10 +1,12 @@
 {
-  "version": "0.62.0",
-  "bytes": 40231035,
-  "sha256": "744b1e42bdbc6f25170cce290f05f06ae304774a15099055864effffcbdbaec9",
+  "version": "0.63.0",
+  "bytes": 39985658,
+  "sha256": "61376a55373d347ae894689119afdb862503575e6e863665a86588414e89d497",
   "parts": [
-    "0.62.0/windows.001",
-    "0.62.0/windows.002",
-    "0.62.0/windows.003"
-  ]
+    "0.63.0/windows.001",
+    "0.63.0/windows.002",
+    "0.63.0/windows.003"
+  ],
+  "signed": "eyJjaGFubmVsIjoiazQtc3F1YWQtd2luZG93cy12MSIsInZlcnNpb24iOiIwLjYzLjAiLCJieXRlcyI6Mzk5ODU2NTgsInNoYTI1NiI6IjYxMzc2YTU1MzczZDM0N2FlODk0Njg5MTE5YWZkYjg2MjUwMzU3NWU2ZTg2MzY2NWE4NjU4ODQxNGU4OWQ0OTciLCJwYXJ0cyI6WyIwLjYzLjAvd2luZG93cy4wMDEiLCIwLjYzLjAvd2luZG93cy4wMDIiLCIwLjYzLjAvd2luZG93cy4wMDMiXX0=",
+  "signature": "BnZgxgDsPnJJ4acto1lKezt29ykTBkennlzN+/evwseAJMsVeDEm8A2gJezE+BCgfK8ZtnsPS6d7JrMex9tLRXRhjm5mSV1wmo0c7He4YzKwRhGoIeNJkDUoSKNjm+x9cQqjwDbMURJNq9vimjKWeCEK2OLE4v7ZPuW2v14ky1Z/87/VUyotO++yLECxdllOL4y0+IM2oGgxRwf+KK25B7MW6/4oQ2i6YM/m+ht3H490LSEfS8V3EJPLUC+8xJ7dVp4Ya61nOkp+paa9KTeSXux/YqF/eaWZog70VWFobLjprFsDfZedo+m3yWCdqVNpLttYUz/5fldRhaALBeP8ovTOgq0FJKaTA0znAXrIfgiPhWh/w3ttZyQiBxks8Y0pt/z0pO98gBw01YQKSOYfwXZz0otqgdJamYZZdxiA37JUdj3qWmusrwJtfLCmYb1RVW6pVb4cnLf9dNdt1BknwAot7Z29ecpXYiL7WBmnJ0Vnqm+DUTPZUT8uiQ1WaX2l"
 }
