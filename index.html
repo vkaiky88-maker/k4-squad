@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131113">
@@ -20,8 +20,8 @@
   <title>K4 Squad — FPS de arena para Windows</title>
   <link rel="icon" href="media/skull.png" type="image/png">
   <link rel="preload" href="media/tokyo.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css" integrity="sha384-4lKtbPd9txehpV8pwmOE7kmjGf0bQxt6zzIP9NsyomSY7wUrOG61jxULRLDwyVhP">
+  <script src="site.js?v=integridade-1" integrity="sha384-3HZDTttCy6tMHbiNgQUBc+J9pAhPbzbayI/+fLtndwBze/AKLiDBFzhbrOhHsE2j" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -69,6 +69,12 @@
         <p class="platform" id="release-version"></p>
         <p class="download-status" id="download-status" role="status"></p>
         <progress id="download-progress" max="100" value="0" aria-label="Progresso do download" hidden></progress>
+        <details class="download-integrity">
+          <summary>Verificar o download</summary>
+          <p>O site e o launcher verificam a assinatura da versão e o SHA-256 do jogo antes de disponibilizar o pacote.</p>
+          <p>SHA-256 do ZIP do launcher <code>b7d376bec14f8ac85f5082d35d3e01d1953c1f04239a37a731eede2563a343b0</code></p>
+          <p id="release-hash-line" hidden>SHA-256 do ZIP do jogo <code id="release-sha256"></code></p>
+        </details>
       </div>
     </div>
   </section>

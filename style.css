@@ -62,6 +62,10 @@ h1 em{font-style:normal;color:var(--red)}
 .download-inner .actions{margin:20px 0 13px}
 .download-inner .platform,.download-inner .download-status{font-size:.86rem}
 .download-status:not(:empty){margin-top:9px!important}
+.download-integrity{margin-top:16px;color:var(--muted)}
+.download-integrity summary{cursor:pointer;color:var(--fg);width:fit-content}
+.download-inner .download-integrity p:not(.eyebrow){margin-top:9px;font-size:.87rem}
+.download-integrity code{display:block;overflow-wrap:anywhere}
 progress{width:min(350px,100%);margin-top:8px;accent-color:var(--red)}
 .footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-block:18px;border-top:1px solid var(--line)}
 .footer small{font-size:.85rem;color:var(--muted)}
