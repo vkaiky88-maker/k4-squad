@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131113">
@@ -20,14 +20,14 @@
   <title>K4 Squad — FPS de arena para Windows</title>
   <link rel="icon" href="media/skull.png" type="image/png">
   <link rel="preload" href="media/tokyo.jpg" as="image">
-  <link rel="stylesheet" href="style.css" integrity="sha384-4lKtbPd9txehpV8pwmOE7kmjGf0bQxt6zzIP9NsyomSY7wUrOG61jxULRLDwyVhP">
-  <script src="site.js?v=integridade-1" integrity="sha384-3HZDTttCy6tMHbiNgQUBc+J9pAhPbzbayI/+fLtndwBze/AKLiDBFzhbrOhHsE2j" defer></script>
+  <link rel="stylesheet" href="k4-landing-v2.css" integrity="sha384-JkWSC+CYZOjHQHRAZWe8FAc308dR4K+0N6CTg34k6yBDx62nMyc/obxBuHZNaMZl">
+  <script src="k4-landing-v2.js" integrity="sha384-BQ/7BpaPBMs2Mm8h0Hr7YjyXwTU3TuyqLR5oI/SZkRZFurvEZCtr4bhl+hS0Q45L" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="top">
   <a class="brand" href="./" aria-label="K4 Squad, início"><img src="media/skull.png" alt="" width="36" height="36"><span>K4 SQUAD</span></a>
-  <nav aria-label="Principal"><a href="#jogo">O jogo</a><a href="#arenas">Arenas</a><a class="nav-download" href="#download">Download</a></nav>
+  <nav aria-label="Principal"><a href="#gameplay">Gameplay</a><a href="#arenas">Arenas</a><a class="nav-download" href="#download">Download</a></nav>
 </header>
 <main id="conteudo">
   <section class="hero" aria-labelledby="hero-title">
@@ -38,11 +38,20 @@
       <p class="hero-copy">Use o gancho para ganhar altura, apare tiros no ar e encurte a distância para finalizar com a katana.</p>
       <div class="actions">
         <a class="button primary" href="#download">Baixar para Windows</a>
-        <a class="button secondary" href="#arenas">Ver arenas</a>
+        <a class="button secondary" href="#gameplay">Ver gameplay</a>
       </div>
       <p class="platform">Windows 64 bits <span aria-hidden="true">/</span> Teclado, mouse ou controle</p>
     </div>
     <div class="hero-caption"><span aria-hidden="true"></span> TÓQUIO · CAPTURA DO JOGO</div>
+  </section>
+  <section class="wrap footage-section" id="gameplay" aria-labelledby="footage-title">
+    <div class="section-head"><h2 id="footage-title">Gameplay</h2></div>
+    <div class="footage-player">
+      <video controls playsinline preload="metadata" poster="media/k4-gameplay-capa.jpg" aria-label="Melhores momentos de K4 Squad" width="1280" height="720">
+        <source src="media/k4-gameplay.mp4" type="video/mp4">
+        Seu navegador não consegue reproduzir este vídeo. <a href="media/k4-gameplay.mp4">Abrir o MP4</a>
+      </video>
+    </div>
   </section>
   <section class="wrap game-section" id="jogo" aria-labelledby="game-title">
     <div class="section-head"><div><p class="eyebrow"><span></span> O JOGO</p><h2 id="game-title">Velocidade é vantagem.</h2></div><p>Encadeie gancho, dash e bunny hop. Quando o rival fechar a distância, um parry preciso pode virar o duelo.</p></div>
@@ -64,16 +73,13 @@
   <section class="download-section" id="download" aria-labelledby="download-title">
     <div class="wrap download-inner">
       <img src="media/skull.png" alt="" width="190" height="190" loading="lazy">
-      <div><p class="eyebrow"><span></span> WINDOWS 64 BITS</p><h2 id="download-title">Baixe K4 Squad.</h2><p>Extraia o ZIP e abra K4SquadLauncher.exe para instalar. Sempre que você abrir o jogo pelo launcher, ele busca novas versões e instala a atualização antes de jogar.</p>
-        <div class="actions"><a class="button primary" href="launch/K4Squad-Launcher.zip" download>Baixar launcher</a><button type="button" class="button secondary" id="portable" hidden>Baixar ZIP do jogo</button></div>
+      <div><p class="eyebrow"><span></span> WINDOWS 64 BITS</p><h2 id="download-title">Baixe K4 Squad.</h2><p>Baixe o launcher, extraia os arquivos e abra K4SquadLauncher.exe. Ele instala o jogo e busca atualizações quando você o abre.</p>
+        <div class="actions"><a class="button primary" href="launch/K4Squad-Launcher.zip" download>Baixar launcher</a></div>
         <p class="platform" id="release-version"></p>
-        <p class="download-status" id="download-status" role="status"></p>
-        <progress id="download-progress" max="100" value="0" aria-label="Progresso do download" hidden></progress>
         <details class="download-integrity">
           <summary>Verificar o download</summary>
-          <p>O site e o launcher verificam a assinatura da versão e o SHA-256 do jogo antes de disponibilizar o pacote.</p>
-          <p>SHA-256 do ZIP do launcher <code>b7d376bec14f8ac85f5082d35d3e01d1953c1f04239a37a731eede2563a343b0</code></p>
-          <p id="release-hash-line" hidden>SHA-256 do ZIP do jogo <code id="release-sha256"></code></p>
+          <p>O launcher verifica a assinatura da versão e o SHA-256 do jogo antes de instalar.</p>
+          <p>SHA-256 do arquivo do launcher <code>b7d376bec14f8ac85f5082d35d3e01d1953c1f04239a37a731eede2563a343b0</code></p>
         </details>
       </div>
     </div>
